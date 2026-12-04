@@ -1,0 +1,76 @@
+<div align="center">
+
+# 🛡️ VulnRadar
+
+**Know the vulnerability. Understand the risk.**
+
+Vulnerability intelligence and threat monitoring for developers and small teams.
+
+![Status: Planning](https://img.shields.io/badge/status-planning-64748B?style=flat-square)
+![Focus: Vulnerability Intelligence](https://img.shields.io/badge/focus-vulnerability_intelligence-0F766E?style=flat-square)
+
+**Planned stack**
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+
+[Overview](#overview) · [MVP](#-mvp) · [Architecture](#-planned-architecture) · [Roadmap](#roadmap)
+
+</div>
+
+---
+
+## Overview
+
+VulnRadar is a planned platform that brings vulnerability records, exploitation evidence, and security reports into one searchable dashboard. It aims to help developers understand which threats affect their software and what needs attention first.
+
+## The problem
+
+Vulnerability information is spread across databases, vendor advisories, and security research. A severity score alone does not explain whether a vulnerability is being exploited or affects a team's technology stack.
+
+## Product value
+
+Turn scattered security data into actionable context: what was discovered, how serious it is, whether exploitation is confirmed, and where to find the original evidence.
+
+## 🚀 MVP
+
+- Synchronize CVE records from NVD.
+- Enrich records with FIRST EPSS scores and CISA KEV entries.
+- Browse and filter vulnerabilities by publication date, severity, and known exploitation.
+- Show a vulnerability details page with affected products, scores, and source links.
+- Subscribe to updates for selected products and receive notifications about new vulnerabilities or confirmed exploitation.
+
+## Data sources
+
+| Source | Purpose |
+| --- | --- |
+| [NVD](https://nvd.nist.gov/developers/vulnerabilities) | CVE descriptions, severity scores, affected products, and references |
+| [FIRST EPSS](https://www.first.org/epss/api) | Estimated probability of exploitation |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Vulnerabilities known to be exploited in the wild |
+
+Preserve source links and synchronization timestamps. Repeated imports should update existing records without creating duplicate vulnerabilities or notifications.
+
+## 🏗️ Planned architecture
+
+Start with a modular Spring Boot backend, PostgreSQL, and a React dashboard. Separate ingestion, enrichment, search, subscriptions, and notifications within the backend.
+
+```text
+NVD / EPSS / CISA KEV → Ingestion → Enrichment → PostgreSQL
+                                                  ├→ API → React dashboard
+                                                  └→ Subscriptions → Notifications
+```
+
+Apache Kafka and independently deployed services are possible later steps as processing needs grow.
+
+## Roadmap
+
+- Correlate CVEs with vendor advisories and security reports through references, RSS, and APIs.
+- Match vulnerabilities against specific dependency versions and imported SBOMs.
+- Add vulnerability timelines, risk prioritization, and Elasticsearch search.
+- Explore AI-assisted report analysis with traceable sources and discovery attribution where evidence is available.
+- Extend access through GitHub integration, an IntelliJ plugin, and an MCP server.
+
+The project is at the planning stage; the features and architecture above describe the intended direction.
