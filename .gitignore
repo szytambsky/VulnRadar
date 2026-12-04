@@ -62,3 +62,6 @@ playwright/.auth/
 
 ### Mac OS ###
 .DS_Store
+
+### Docs pub & local ###
+/docs/local/
