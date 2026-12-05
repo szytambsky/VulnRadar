@@ -1,7 +1,0 @@
-interface:
-  display_name: "Project Dev"
-  short_description: "Fix and review VulnRadar with repository guardrails"
-  default_prompt: "Use $project-dev to investigate this bug or maintenance problem in the VulnRadar repository."
-
-policy:
-  allow_implicit_invocation: true
