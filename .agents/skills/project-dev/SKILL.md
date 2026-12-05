@@ -1,66 +1,68 @@
 ---
 name: project-dev
-description: Fix bugs, review changes, and maintain the SEJ/Selyzer repository using its Java/Spring/Gradle constraints and service boundaries. Use with a specific problem in this repo, not for unrelated projects or mentoring-only requests.
+description: Fix bugs, review changes, and maintain the VulnRadar backend using its Java/Spring/Gradle configuration and vulnerability intelligence scope. Use for repository development tasks, not unrelated projects or mentoring-only requests.
 ---
 
-# Project development
+# VulnRadar development
 
-Root `AGENTS.md` requests reading this file at the start of each repository task. Use it as project context; apply development and verification procedures only when relevant to the user's request. The skill can also be invoked explicitly with `$project-dev` followed by a bug, review request, or maintenance problem. Resolve repository-relative paths from the Git root containing `selyzer/settings.gradle.kts`. Recheck relevant files before relying on this snapshot; configuration may change.
+Root `AGENTS.md` requests reading this file at the start of each repository task. Use it as project context; apply development procedures when relevant to the request. Recheck the owning files before relying on this snapshot.
 
-## Actual implementation
+## Current implementation
 
-- `selyzer/` is the only application module and is an independent Gradle build. There is no root wrapper or root Gradle build.
-- Entry point: `selyzer/src/main/java/com/sej/selyzer/SelyzerApplication.java`. New Spring components belong under `com.sej.selyzer` unless scanning is deliberately reconfigured.
-- `selyzer/src/main/resources/application.yaml` sets only `spring.application.name: selyzer`. No persistence layer, broker, credentials, or profiles are configured.
-- `selyzer/src/test/java/com/sej/selyzer/SelyzerApplicationTests.java` contains only a context-loading smoke test. Passing it does not establish event-processing correctness.
-- `README.md` describes a target architecture. The React frontend, TypeScript/Playwright scraper, notifications, PostgreSQL, containers, and Kubernetes are not implemented integrations to repair. Do not introduce them incidentally during maintenance.
-- Read applicable `AGENTS.md` instructions as they evolve; do not invent missing conventions.
+- `radarbe/` is the only application module and an independent Gradle build. Keep its wrapper and build files there; the repository root has no Gradle build.
+- Entry point: `radarbe/src/main/java/com/vulnradar/radarbe/RadarbeApplication.java`. New Spring components belong under `com.vulnradar.radarbe` unless component scanning is deliberately reconfigured.
+- `radarbe/src/main/resources/application.yaml` sets only `spring.application.name: radarbe`. No persistence layer, broker, external API client, credentials, or profiles are configured.
+- `radarbe/src/test/java/com/vulnradar/radarbe/RadarbeApplicationTests.java` contains the `contextLoads()` smoke test. It checks Spring context startup, not HTTP endpoints or vulnerability processing.
+- `README.md` describes planned functionality. NVD, FIRST EPSS, CISA KEV, PostgreSQL, the React dashboard, subscriptions, and notifications are not implemented yet.
 
-## Build constraints
+## Build configuration
 
-Treat these as configured pins, not proof that artifacts are available or the build has been verified:
-
-| Setting | Source | Configured value |
+| Setting | Owning file | Configured value |
 | --- | --- | --- |
-| Java toolchain | `selyzer/build.gradle.kts` | 25 |
+| Java toolchain | `radarbe/build.gradle.kts` | 25 |
 | Spring Boot plugin | Same | 4.2.0 |
 | Dependency management plugin | Same | 1.1.7 |
-| Gradle distribution | `selyzer/gradle/wrapper/gradle-wrapper.properties` | 9.9.2 |
+| Gradle distribution | `radarbe/gradle/wrapper/gradle-wrapper.properties` | 9.9.3 |
 
-- Preserve versions during unrelated fixes. For a build compatibility or artifact-resolution problem, establish the cause before changing pins; do not silently downgrade or disable tests.
-- Spring MVC and validation use Boot's modular `spring-boot-starter-webmvc`, `spring-boot-starter-validation`, and corresponding `-test` starters. Check the configured major version before replacing dependencies or imports with an older tutorial's examples.
-- Lombok has compile-only and annotation-processor configuration for main and test code. Investigate compiler versus IDE annotation processing before replacing Lombok-generated code as a workaround.
-- Test tasks use JUnit Platform. Preserve Gradle wrapper scripts and JAR. `selyzer/.gitattributes` requires LF for `gradlew`, CRLF for batch files, and binary treatment for JARs.
+- Preserve versions during unrelated fixes. Diagnose resolution or compatibility failures before changing pins or disabling tests.
+- MVC and validation use Boot's modular `spring-boot-starter-webmvc`, `spring-boot-starter-validation`, and corresponding `-test` starters. Check the configured Boot major version before following older examples.
+- Lombok is configured for compile-only use and annotation processing in main and test code. Validation and Lombok are available dependencies, but the scaffold does not currently use them.
+- Tests use JUnit Platform. Preserve wrapper scripts and JAR. `radarbe/.gitattributes` requires LF for `gradlew`, CRLF for batch files, and binary treatment for JARs.
 
-## Failure diagnosis and verification
+## Verification and diagnosis
 
-Run from `selyzer/`, using the checked-in wrapper:
+Run commands from `radarbe/`, using its checked-in wrapper. Select the command needed for the change:
 
 ```bash
-./gradlew --version
 ./gradlew test
+./gradlew test --tests 'com.vulnradar.radarbe.RadarbeApplicationTests'
 ./gradlew build
 ./gradlew bootRun
 ```
 
-Choose the relevant command, not the entire sequence. `build` includes tests. For a focused regression, use `./gradlew test --tests 'actual.package.ActualTest'` with an existing or newly added test class.
+`build` includes tests. Use `./gradlew --version` when diagnosing the build environment.
 
-- Check both the launcher JVM and the Java 25 compilation toolchain when compilation cannot start; they are distinct settings.
-- Wrapper startup may require a distribution download and writable Gradle caches; dependency resolution uses Maven Central. The wrapper config sets a 10-second network timeout, zero retries, and distribution URL validation. Distinguish network, missing artifact, cache-permission, and toolchain failures from code failures. Follow environment approval rules when blocked rather than weakening the build or claiming tests passed.
-- For context-test failures, inspect the underlying startup exception. No existing database needs resetting. Do not remove `@SpringBootTest` just to make the suite green.
-- Test newly fixed behavior directly; keep pure processing tests independent of Spring when wiring is irrelevant.
-- For reviews, assess actionable regressions in the diff. Unimplemented roadmap features are not defects in the scaffold.
+- Distinguish the JVM launching Gradle from the Java 25 compilation/test toolchain. The terminal's default Java version may differ from the toolchain and IDE settings.
+- Gradle needs a writable user cache and may download its distribution or Maven Central dependencies. Follow environment approval rules when sandbox permissions block the cache or network.
+- The wrapper sets a 10-second network timeout, zero retries, and distribution URL validation. Distinguish network, unavailable artifacts, cache permissions, and missing toolchains from code failures.
+- For context startup failures, inspect the underlying exception. The scaffold has no database to reset; retain `@SpringBootTest` when testing context startup.
+- Test changed behavior directly. Use plain unit tests for processing logic when Spring wiring is irrelevant.
+- Treat a successful context test as evidence of startup only. Do not report unimplemented roadmap features as regressions.
 
 ## Product boundaries
 
-The intended Java responsibility is event analysis and processing; browser collection belongs to the future scraper. Keep fixes within the affected responsibility.
+VulnRadar aggregates vulnerability records, exploitation evidence, and security reports for developers and small teams. The initial planned sources are NVD, FIRST EPSS, and CISA KEV.
 
-When touching event processing, preserve README requirements: source links and collection timestamps remain traceable, dates and venues are normalized, and repeat ingestion avoids duplicate events or notifications. No event schema or deduplication algorithm is implemented yet. Identify any new contract as a proposal rather than an established invariant.
+- Start from the modular Spring Boot backend described in README. Kafka, independently deployed services, Elasticsearch, AI analysis, IDE plugins, and an MCP server are later possibilities, not existing infrastructure or requirements for every change.
+- When implementing ingestion, retain source references and synchronization timestamps. Repeated imports should update existing vulnerabilities without duplicate records or notifications. No schema or deduplication mechanism has been implemented yet.
+- Keep severity, estimated exploitation probability, and evidence of known exploitation distinct. Missing data must not be interpreted as proof that a vulnerability is safe or unexploited.
+- Treat local conversation notes as design background, not automatically approved requirements or current API documentation.
 
-## Existing files to preserve
+## Repository guidance
 
-- `.agents/skills/socratic-mentor/SKILL.md` is a separate mentoring workflow. Preserve it and respect explicit mentoring requests; it does not turn direct bug-fix requests into mentoring sessions.
-- Root and module `.gitignore` files cover generated build output; root rules also cover future Node/Playwright output and `.env` files, while allowing `.env.example`. Keep wrapper files tracked and secrets out of examples.
-- Do not rewrite README, change project guidance, or repair unrelated skill discovery as a side effect of a fix.
+- Follow root `AGENTS.md`. Explicit mentoring uses `.agents/skills/socratic-mentor/SKILL.md`; leave implementation edits to the user unless they request direct edits.
+- Root and module `.gitignore` files cover build output. Root rules also ignore `.env` files except `.env.example`, and local notes under `docs/local/`. Keep credentials and local notes out of commits, and retain tracked wrapper files.
+- `.idea/gradle.xml` links `radarbe/`; `.idea/misc.xml` records IDE JDK settings. These are IDE configuration, not prerequisites for a command-line build.
+- Preserve unrelated work and avoid rewriting README or project guidance as a side effect of an application fix.
 
-Report the affected behavior, changed files, verification result, and concrete blockers. Separate observed results from untested assumptions.
+Report changed behavior, affected files, verification results, and concrete blockers. Distinguish observed results from assumptions.
