@@ -1,0 +1,4 @@
+interface:
+  display_name: "Socratic Mentoring"
+policy:
+  allow_implicit_invocation: false
