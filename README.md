@@ -17,7 +17,7 @@ Vulnerability intelligence and threat monitoring for developers and small teams.
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
-[Overview](#overview) · [MVP](#-mvp) · [Architecture](#-planned-architecture) · [Roadmap](#roadmap)
+[Overview](#overview) · [Getting started](#getting-started) · [MVP](#mvp) · [Architecture](#-planned-architecture) · [Roadmap](#roadmap)
 
 </div>
 
@@ -35,7 +35,50 @@ Vulnerability information is spread across databases, vendor advisories, and sec
 
 Turn scattered security data into actionable context: what was discovered, how serious it is, whether exploitation is confirmed, and where to find the original evidence.
 
-## 🚀 MVP
+## Getting started
+
+>  The project is at an early stage. Docker Compose currently starts PostgreSQL and the `radarbe` backend.
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-started/get-docker/) daemon up and running
+- `make`
+
+### Setup
+
+Clone the repository and create your local configuration file:
+
+```bash
+git clone https://github.com/szytambsky/VulnRadar.git
+cd VulnRadar
+cp .env.example .env
+```
+
+Open `.env` and fill in the database settings. Do not commit this file.
+
+| Variable | Description |
+| --- | --- |
+| `POSTGRES_USER` | Database user name |
+| `POSTGRES_PASSWORD` | Database password |
+| `POSTGRES_DB` | Name of the default database |
+| `VULNCHECK_API_TOKEN` | VulnCheck API token |
+
+Run all the commands below from the `VulnRadar` folder.
+
+### Make
+
+| Command | What it does |
+| --- | --- |
+| `make check` | Validates the Docker Compose file |
+| `make up` | Builds images and starts everything in the background |
+| `make down` | Stops and removes the containers; database data is kept |
+
+Start the application:
+```bash
+make up
+```
+
+## MVP
 
 - Synchronize CVE records from NVD.
 - Enrich records with FIRST EPSS scores and CISA KEV entries.
