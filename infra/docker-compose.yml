@@ -1,4 +1,13 @@
 services:
+  radarbe:
+    build: ../radarbe
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+
   postgres:
     image: postgres:19-alpine
     restart: unless-stopped

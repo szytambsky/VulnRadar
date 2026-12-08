@@ -37,8 +37,7 @@ Turn scattered security data into actionable context: what was discovered, how s
 
 ## Getting started
 
-> The project is at an early stage. Docker Compose currently starts the PostgreSQL database. 
-> Application services will be added as they are built.
+>  The project is at an early stage. Docker Compose currently starts PostgreSQL and the `radarbe` backend.
 
 ### Prerequisites
 
