@@ -37,7 +37,7 @@ Turn scattered security data into actionable context: what was discovered, how s
 
 ## Getting started
 
->  The project is at an early stage. Docker Compose currently starts PostgreSQL and the `radarbe` backend.
+> The project is at an early stage. Docker Compose currently starts PostgreSQL, Keycloak, Mailpit and the `radarbe` backend.
 
 ### Prerequisites
 
@@ -68,6 +68,8 @@ Run all the commands in this guide from the `VulnRadar` folder.
 | `RADARBE_DB_PASSWORD` | Password for the `radarbe` database |
 | `CVE_INGESTOR_DB_PASSWORD` | Password for the `cve_ingestor` database |
 | `KEYCLOAK_DB_PASSWORD` | Password for the `keycloak` database |
+| `KEYCLOAK_ADMIN_USER` | Keycloak admin user |
+| `KEYCLOAK_ADMIN_PASSWORD` | Keycloak admin password |
 
 Use a different password for each database, with letters and digits only. Database settings are applied only on the first start, when the PostgreSQL volume is empty.
 
@@ -83,6 +85,14 @@ Start the application:
 ```bash
 make up
 ```
+
+Once the containers are running, open:
+
+| Service | Address |
+| --- | --- |
+| `radarbe` | http://localhost:8080 |
+| Keycloak admin console | http://localhost:8081 |
+| Mailpit inbox | http://localhost:8025 |
 
 ## MVP
 
