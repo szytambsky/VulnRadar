@@ -33,7 +33,14 @@
       "Read(**/.env.local)",
       "Edit(**/.env.local)",
       "Read(**/.env.*.local)",
-      "Edit(**/.env.*.local)"
+      "Edit(**/.env.*.local)",
+      "Read(**/secrets/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Edit(**/src/gen/**)",
+      "Bash(rm -rf *)",
+      "Bash(git reset --hard *)",
+      "Bash(curl *)"
     ]
   }
 }
