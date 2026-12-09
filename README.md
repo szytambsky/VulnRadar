@@ -37,7 +37,7 @@ Turn scattered security data into actionable context: what was discovered, how s
 
 ## Getting started
 
->  The project is at an early stage. Docker Compose currently starts PostgreSQL and the `radarbe` backend.
+> The project is at an early stage. Docker Compose currently starts PostgreSQL, Keycloak, Mailpit and the `radarbe` backend.
 
 ### Prerequisites
 
@@ -54,16 +54,24 @@ cd VulnRadar
 cp .env.example .env
 ```
 
-Open `.env` and fill in the database settings. Do not commit this file.
+Open `.env` and populate the variables to run it [described below](#envexample-description).
+Run all the commands in this guide from the `VulnRadar` folder.
+
+### `.env.example` description
 
 | Variable | Description |
 | --- | --- |
-| `POSTGRES_USER` | Database user name |
-| `POSTGRES_PASSWORD` | Database password |
-| `POSTGRES_DB` | Name of the default database |
 | `VULNCHECK_API_TOKEN` | VulnCheck API token |
+| `POSTGRES_DB` | Default database use `postgres` |
+| `POSTGRES_USER` | Database admin user use `postgres` |
+| `POSTGRES_PASSWORD` | Database password |
+| `RADARBE_DB_PASSWORD` | Password for the `radarbe` database |
+| `CVE_INGESTOR_DB_PASSWORD` | Password for the `cve_ingestor` database |
+| `KEYCLOAK_DB_PASSWORD` | Password for the `keycloak` database |
+| `KEYCLOAK_ADMIN_USER` | Keycloak admin user |
+| `KEYCLOAK_ADMIN_PASSWORD` | Keycloak admin password |
 
-Run all the commands below from the `VulnRadar` folder.
+Use a different password for each database, with letters and digits only. Database settings are applied only on the first start, when the PostgreSQL volume is empty.
 
 ### Make
 
@@ -77,6 +85,14 @@ Start the application:
 ```bash
 make up
 ```
+
+Once the containers are running, open:
+
+| Service | Address |
+| --- | --- |
+| `radarbe` | http://localhost:8080 |
+| Keycloak admin console | http://localhost:8081 |
+| Mailpit inbox | http://localhost:8025 |
 
 ## MVP
 
