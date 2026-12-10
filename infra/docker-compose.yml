@@ -2,6 +2,9 @@ services:
   radarbe:
     build: ../radarbe
     restart: unless-stopped
+    environment:
+      RADARBE_DB_URL: jdbc:postgresql://postgres:5432/radarbe
+      RADARBE_DB_PASSWORD: ${RADARBE_DB_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy

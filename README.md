@@ -86,6 +86,16 @@ Start the application:
 make up
 ```
 
+Log in to radarbe database
+```bash
+docker compose --env-file .env -f infra/docker-compose.yml exec postgres psql -U radarbe -d radarbe
+```
+
+To test shedlock and fallback after creating schedlock table from /radarbe lunch:
+```bash
+set -a; source ../.env; set +a; ./gradlew bootRun
+```
+
 Once the containers are running, open:
 
 | Service | Address |

@@ -1,6 +1,11 @@
 spring:
   application:
     name: radarbe
+  datasource:
+    url: ${RADARBE_DB_URL:jdbc:postgresql://localhost:5432/radarbe}
+    username: radarbe
+    password: ${RADARBE_DB_PASSWORD}
+
 resilience4j:
   circuitbreaker:
     instances:
@@ -27,3 +32,7 @@ management:
   health:
     circuitbreakers:
       enabled: true
+
+logging:
+  level:
+    net.javacrumbs.shedlock: DEBUG
