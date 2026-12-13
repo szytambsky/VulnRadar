@@ -62,3 +62,4 @@ playwright/.auth/
 
 ### Docs pub & local ###
 /docs/local/
+/docs/adr/
